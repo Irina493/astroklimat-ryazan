@@ -26,9 +26,30 @@
 <script>
 'use strict';
 document.querySelectorAll('[data-service]').forEach(function(link){link.addEventListener('click',function(){document.getElementById('kind').value=link.dataset.service;});});
-document.getElementById('request-form').addEventListener('submit',function(event){event.preventDefault();var kind=document.getElementById('kind').value;var issue=document.getElementById('issue').value.trim();var name=document.getElementById('customer-name').value.trim()||'не указано';var contact=document.getElementById('contact').value.trim()||'не указан';if(!issue){document.getElementById('issue').focus();return;}var message='Здравствуйте! Нужна услуга: '+kind+'. Проблема: '+issue+'. Имя: '+name+'. Телефон для связи: '+contact+'.';if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { {window.location.href='sms:+79056911153?body='+encodeURIComponent(message);}else {
-  alert('На компьютере отправка SMS недоступна. Позвоните мастеру по номеру +7 (905) 691-11-53.');
-}});
+document.getElementById('request-form').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  var kind = document.getElementById('kind').value;
+  var issue = document.getElementById('issue').value.trim();
+  var name = document.getElementById('customer-name').value.trim() || 'Не указано';
+  var contact = document.getElementById('contact').value.trim();
+
+  if (!issue) {
+    document.getElementById('issue').focus();
+    return;
+  }
+
+  var message = 'Здравствуйте! Нужна услуга: ' + kind +
+    '. Проблема: ' + issue +
+    '. Имя: ' + name +
+    '. Телефон для связи: ' + contact + '.';
+
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    window.location.href = 'sms:+79056911153?body=' + encodeURIComponent(message);
+  } else {
+    alert('На компьютере отправка SMS недоступна. Позвоните мастеру по номеру +7 (905) 691-11-53.');
+  }
+});
 </script>
 </body>
 </html>
